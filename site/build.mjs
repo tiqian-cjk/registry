@@ -974,7 +974,7 @@ for (const [file, bytes] of proseTables) fs.writeFileSync(path.join(args.out, TA
 const assets = path.join(args.out, 'assets');
 fs.mkdirSync(assets, { recursive: true });
 fs.writeFileSync(path.join(assets, 'search-index.json'), JSON.stringify(searchIndex));
-for (const file of ['style.css', 'footer.js', 'snippet.js', 'back.js', 'versions.js', 'search.js', 'logo.js']) fs.copyFileSync(path.join(here, file), path.join(assets, file));
+for (const file of ['style.css', 'footer.js', 'snippet.js', 'back.js', 'versions.js', 'search.js', 'logo.js', 'pixel-ratio.js']) fs.copyFileSync(path.join(here, file), path.join(assets, file));
 // 连同子目录一起复制（字体放在 assets/fonts/ 下）
 fs.cpSync(path.join(here, 'assets'), assets, { recursive: true });
 

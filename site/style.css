@@ -1230,7 +1230,11 @@ a {
 	position: absolute;
 	inset: 0;
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-	background-size: 240px 240px;
+	/*
+	 * 噪点图 240 × 240，按真实像素铺：一个噪点对应屏幕上的一个像素，不随屏幕倍率放大变粗
+	 * （--device-pixel-ratio 由 pixel-ratio.js 写，没有脚本时按 1）
+	 */
+	background-size: calc(240px / var(--device-pixel-ratio, 1)) calc(240px / var(--device-pixel-ratio, 1));
 	opacity: var(--grain-opacity);
 	mix-blend-mode: soft-light;
 	pointer-events: none;
