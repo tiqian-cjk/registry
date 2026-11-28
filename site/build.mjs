@@ -693,22 +693,20 @@ for (const slot of ['<!-- main -->', '<!-- head -->']) {
 // pagePath 是不带语言前缀的路径（/ 或 /<组>/<卡片>/），用来算各语言版本的地址
 // ---------- 会动的标志 ----------
 
-// 标志的点头眨眼动画（site/logo-nod-wink.svg，24 × 24 的画布，SMIL）。原图一轮 2.8 秒，这里统一改成 LOGO_DURATION。拆出标志那组图形，去掉背景色块，
+// 标志的点头眨眼动画（site/logo-nod-wink.svg，24 × 24 的画布，SMIL，一轮约 0.6 秒）。拆出标志那组图形，去掉背景色块，
 // 颜色改成 currentColor（跟着亮暗色变），所有动画改成 begin="indefinite"、只播一轮：不自己播，悬停时由 site/logo.js 开始
-// 动画一轮多少秒（logo.js 从 .logo-mark 的 data-duration 读）。手调改这里
-const LOGO_DURATION = 2;
+const LOGO_ANIMATION_SOURCE = fs.readFileSync(path.join(here, 'logo-nod-wink.svg'), 'utf8');
+// 一轮多少秒，取原图里的 dur（logo.js 从 .logo-mark 的 data-duration 读，判断这一轮播完没有）
+const LOGO_DURATION = Number(/dur="([\d.]+)s"/.exec(LOGO_ANIMATION_SOURCE)?.[1] ?? fail('site/logo-nod-wink.svg 里找不到 dur'));
 const LOGO_ANIMATION = (() => {
-	const source = fs.readFileSync(path.join(here, 'logo-nod-wink.svg'), 'utf8');
-	const start = source.indexOf('<g fill=');
-	const end = source.lastIndexOf('</g>');
+	const start = LOGO_ANIMATION_SOURCE.indexOf('<g fill=');
+	const end = LOGO_ANIMATION_SOURCE.lastIndexOf('</g>');
 	if (start < 0 || end < start) fail('site/logo-nod-wink.svg 里找不到标志那组图形');
-	return source
-		.slice(start, end + 4)
+	return LOGO_ANIMATION_SOURCE.slice(start, end + 4)
 		.replace(/<g fill="[^"]*"/, '<g fill="currentColor"')
 		.replace(/<(animate|animateTransform) /g, '<$1 begin="indefinite" ')
 		// 每次悬停只播一轮
 		.replace(/repeatCount="indefinite"/g, 'repeatCount="1"')
-		.replace(/dur="[^"]*"/g, `dur="${LOGO_DURATION}s"`)
 		.replace(/\s*\n\s*/g, ' ');
 })();
 
