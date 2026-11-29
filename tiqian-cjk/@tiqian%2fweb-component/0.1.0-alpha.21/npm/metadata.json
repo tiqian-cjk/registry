@@ -1,0 +1,17 @@
+{
+  "license": "MPL-2.0",
+  "manifest": {
+    "dependencies": {
+      "@tiqian/core": "0.1.0-alpha.21"
+    },
+    "engines": {
+      "node": ">=22"
+    }
+  },
+  "name": "@tiqian/web-component",
+  "repository": "tiqian-cjk/tiqian",
+  "sha512": "gO6OmR1uDOLUegHCa2J7SFIWgQAm0QMjrh4N90bY0ySUBKsI6GA550QykVXqJRk9g8ETA4fsMS02YqqAYx7vKA==",
+  "tag": "v0.1.0-alpha.21",
+  "url": "https://github.com/tiqian-cjk/tiqian/releases/download/v0.1.0-alpha.21/tiqian-web-component-0.1.0-alpha.21.tgz",
+  "version": "0.1.0-alpha.21"
+}
