@@ -1,0 +1,19 @@
+{
+  "license": "MPL-2.0",
+  "manifest": {
+    "dependencies": {
+      "@tiqian/engine": "0.1.0-alpha.19",
+      "@tiqian/protocol": "0.1.0-alpha.19",
+      "@tiqian/shared": "0.1.0-alpha.19"
+    },
+    "engines": {
+      "node": ">=22"
+    }
+  },
+  "name": "@tiqian/core",
+  "repository": "tiqian-cjk/tiqian",
+  "sha512": "hb9R4asVzP7/m+XLof/7+/raG42Evq/Di2FTuFVlYO7XrAGmMKfiR0CGJXvXViUkpO8KxDa2exmwTXjvJrx9XA==",
+  "tag": "v0.1.0-alpha.19",
+  "url": "https://github.com/tiqian-cjk/tiqian/releases/download/v0.1.0-alpha.19/tiqian-core-0.1.0-alpha.19.tgz",
+  "version": "0.1.0-alpha.19"
+}
