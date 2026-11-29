@@ -1,0 +1,20 @@
+{
+  "license": "MPL-2.0",
+  "manifest": {
+    "dependencies": {
+      "@tiqian/core": "0.1.0-alpha.21"
+    },
+    "engines": {
+      "node": ">=22"
+    },
+    "peerDependencies": {
+      "react": "^18.0.0 || ^19.0.0"
+    }
+  },
+  "name": "@tiqian/react",
+  "repository": "tiqian-cjk/tiqian",
+  "sha512": "RV6/Hha/tgeS/lN0uVs2Sqw0woYfkyqJkQe1nt97dsws3a3zc9iJph6L0oCWGL00YTwJO9wALkaxCVRwnwWY4w==",
+  "tag": "v0.1.0-alpha.21",
+  "url": "https://github.com/tiqian-cjk/tiqian/releases/download/v0.1.0-alpha.21/tiqian-react-0.1.0-alpha.21.tgz",
+  "version": "0.1.0-alpha.21"
+}
