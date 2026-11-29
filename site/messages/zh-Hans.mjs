@@ -5,7 +5,7 @@
  */
 export default {
 	meta: {
-		description: '提椠的软件包仓库。',
+		description: '在项目中使用提椠。',
 		/*
 		 * 详情页的描述（搜索结果和分享预览里显示）：{card} 是卡片标题（TypeScript、Compose……），
 		 * {product} 是这组卡片对应的产品名（提椠、提椠 Markdown、提椠 Math，取页脚「仓库」那几项的叫法）

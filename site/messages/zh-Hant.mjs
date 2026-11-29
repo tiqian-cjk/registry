@@ -1,7 +1,7 @@
 /* 草稿：用词待定稿。結構同 zh-Hans.mjs；頁尾那段照抄官網的 zh-Hant.ts */
 export default {
 	meta: {
-		description: '提槧的套件儲存庫。',
+		description: '在專案中使用提槧。',
 		detailDescription: '在 {card} 中使用{product}。'
 	},
 	siteName: '提槧 Registry',
