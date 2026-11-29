@@ -1,0 +1,115 @@
+{
+  "artifacts": [
+    {
+      "artifactId": "math-engine",
+      "file": "math-engine-0.1.0-alpha.21-javadoc.jar",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-0.1.0-alpha.21-javadoc.jar"
+    },
+    {
+      "artifactId": "math-engine",
+      "file": "math-engine-0.1.0-alpha.21-kotlin-tooling-metadata.json",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-0.1.0-alpha.21-kotlin-tooling-metadata.json"
+    },
+    {
+      "artifactId": "math-engine",
+      "file": "math-engine-0.1.0-alpha.21-sources.jar",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-0.1.0-alpha.21-sources.jar"
+    },
+    {
+      "artifactId": "math-engine",
+      "file": "math-engine-0.1.0-alpha.21.jar",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-0.1.0-alpha.21.jar"
+    },
+    {
+      "artifactId": "math-engine",
+      "file": "math-engine-0.1.0-alpha.21.module",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-0.1.0-alpha.21.module"
+    },
+    {
+      "artifactId": "math-engine",
+      "file": "math-engine-0.1.0-alpha.21.pom",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-0.1.0-alpha.21.pom"
+    },
+    {
+      "artifactId": "math-engine-android",
+      "file": "math-engine-android-0.1.0-alpha.21-javadoc.jar",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-android-0.1.0-alpha.21-javadoc.jar"
+    },
+    {
+      "artifactId": "math-engine-android",
+      "file": "math-engine-android-0.1.0-alpha.21-sources.jar",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-android-0.1.0-alpha.21-sources.jar"
+    },
+    {
+      "artifactId": "math-engine-android",
+      "file": "math-engine-android-0.1.0-alpha.21.aar",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-android-0.1.0-alpha.21.aar"
+    },
+    {
+      "artifactId": "math-engine-android",
+      "file": "math-engine-android-0.1.0-alpha.21.module",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-android-0.1.0-alpha.21.module"
+    },
+    {
+      "artifactId": "math-engine-android",
+      "file": "math-engine-android-0.1.0-alpha.21.pom",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-android-0.1.0-alpha.21.pom"
+    },
+    {
+      "artifactId": "math-engine-js",
+      "file": "math-engine-js-0.1.0-alpha.21-javadoc.jar",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-js-0.1.0-alpha.21-javadoc.jar"
+    },
+    {
+      "artifactId": "math-engine-js",
+      "file": "math-engine-js-0.1.0-alpha.21-sources.jar",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-js-0.1.0-alpha.21-sources.jar"
+    },
+    {
+      "artifactId": "math-engine-js",
+      "file": "math-engine-js-0.1.0-alpha.21.klib",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-js-0.1.0-alpha.21.klib"
+    },
+    {
+      "artifactId": "math-engine-js",
+      "file": "math-engine-js-0.1.0-alpha.21.module",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-js-0.1.0-alpha.21.module"
+    },
+    {
+      "artifactId": "math-engine-js",
+      "file": "math-engine-js-0.1.0-alpha.21.pom",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-js-0.1.0-alpha.21.pom"
+    },
+    {
+      "artifactId": "math-engine-jvm",
+      "file": "math-engine-jvm-0.1.0-alpha.21-javadoc.jar",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-jvm-0.1.0-alpha.21-javadoc.jar"
+    },
+    {
+      "artifactId": "math-engine-jvm",
+      "file": "math-engine-jvm-0.1.0-alpha.21-sources.jar",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-jvm-0.1.0-alpha.21-sources.jar"
+    },
+    {
+      "artifactId": "math-engine-jvm",
+      "file": "math-engine-jvm-0.1.0-alpha.21.jar",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-jvm-0.1.0-alpha.21.jar"
+    },
+    {
+      "artifactId": "math-engine-jvm",
+      "file": "math-engine-jvm-0.1.0-alpha.21.module",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-jvm-0.1.0-alpha.21.module"
+    },
+    {
+      "artifactId": "math-engine-jvm",
+      "file": "math-engine-jvm-0.1.0-alpha.21.pom",
+      "url": "https://github.com/tiqian-cjk/tiqian-math/releases/download/v0.1.0-alpha.21/math-engine-jvm-0.1.0-alpha.21.pom"
+    }
+  ],
+  "groupId": "org.tiqian",
+  "license": "MPL-2.0",
+  "name": "math-engine",
+  "repository": "tiqian-cjk/tiqian-math",
+  "tag": "v0.1.0-alpha.21",
+  "version": "0.1.0-alpha.21"
+}
