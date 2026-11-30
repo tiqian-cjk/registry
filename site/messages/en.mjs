@@ -51,9 +51,11 @@ export default {
 	sections: {
 		// \u00AD 是软连字符：标题栏放不下时在这里断开、补上连字符，放得下时不显示
 		集成: 'Inte\u00ADgra\u00ADtions',
-		组件: 'Components',
+		组件: 'Com\u00ADpo\u00ADnents',
 		SSR: 'SSR',
-		底层: 'Low-level'
+		底层: 'Low-level',
+		字体: 'Fonts',
+		构建: 'Build'
 	},
 	footer: {
 		navigationLabel: 'Footer',

@@ -126,6 +126,9 @@ const npmManager = (id, setup, install) => ({
 	dependency: (name, version) => ({ code: install(`${name}@${version}`) })
 });
 
+// Maven 里的 Gradle 插件：包名 → 插件 ID。这些包的写法是 plugins { id(…) }，不是 implementation(…)
+const GRADLE_PLUGINS = { 'org.tiqian:math-gradle-plugin': 'org.tiqian.math.fonts' };
+
 // 每个生态：先把本站加成仓库（setup），再按包写依赖（dependency）。
 // 有 managers 的（npm）按包管理器各有一套 setupHint、setup、dependency，见 variantsOf。
 // 说明文字在 site/messages/ 里：setupHint 按当前语言取；mirror.note、aside 是 t.setup.notes、t.setup.asides 里的键
@@ -142,7 +145,10 @@ const ECOSYSTEMS = {
 			file: 'settings.gradle.kts',
 			code: `dependencyResolutionManagement {\n    repositories {\n        maven("${BASE}/maven/")\n    }\n}`
 		}),
-		dependency: (name, version) => ({ file: 'build.gradle.kts', code: `implementation("${name}:${version}")` })
+		dependency: (name, version) =>
+			GRADLE_PLUGINS[name]
+				? { file: 'build.gradle.kts', code: `plugins {\n    id("${GRADLE_PLUGINS[name]}") version "${version}"\n}` }
+				: { file: 'build.gradle.kts', code: `implementation("${name}:${version}")` }
 	},
 	npm: {
 		label: 'npm',

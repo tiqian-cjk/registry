@@ -51,7 +51,9 @@ export default {
 		集成: '整合',
 		组件: '元件',
 		SSR: 'SSR',
-		底层: '底層'
+		底层: '底層',
+		字体: '字型',
+		构建: '建置'
 	},
 	footer: {
 		navigationLabel: '頁尾導覽',

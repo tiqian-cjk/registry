@@ -20,7 +20,7 @@
           "id": "rust",
           "source": "engine-haxe",
           "title": "Rust",
-          "packages": ["cargo:tiqian-engine", "cargo:tiqian-protocol"]
+          "packages": ["cargo:tiqian-engine", "cargo:tiqian-protocol", "cargo:tiqian-shared"]
         },
         {
           "id": "swift",
@@ -96,7 +96,15 @@
           "id": "compose",
           "source": "platforms/compose/compose",
           "title": "Compose",
-          "packages": ["maven:org.tiqian:math-compose"]
+          "sections": [
+            { "title": "组件", "packages": ["maven:org.tiqian:math-compose"] },
+            { "title": "字体", "packages": ["maven:org.tiqian:math-font-stix"] },
+            { "title": "构建", "packages": ["maven:org.tiqian:math-gradle-plugin"] },
+            {
+              "title": "底层",
+              "packages": ["maven:org.tiqian:math-engine", "maven:org.tiqian:math-jvm-skia", "maven:org.tiqian:math-android-font"]
+            }
+          ]
         }
       ]
     }

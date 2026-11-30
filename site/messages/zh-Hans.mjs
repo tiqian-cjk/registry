@@ -63,7 +63,9 @@ export default {
 		集成: '集成',
 		组件: '组件',
 		SSR: 'SSR',
-		底层: '底层'
+		底层: '底层',
+		字体: '字体',
+		构建: '构建'
 	},
 	footer: {
 		navigationLabel: '页脚导航',
