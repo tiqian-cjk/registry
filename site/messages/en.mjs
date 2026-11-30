@@ -5,6 +5,9 @@ export default {
 		detailDescription: 'Use {product} in {card}.'
 	},
 	siteName: 'Tíqiàn Registry',
+	notFound: {
+		title: 'Page not found'
+	},
 	tiqianHomeLabel: 'Tíqiàn home',
 	search: {
 		label: 'Search',

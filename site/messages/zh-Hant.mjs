@@ -5,6 +5,9 @@ export default {
 		detailDescription: '在 {card} 中使用{product}。'
 	},
 	siteName: '提槧 Registry',
+	notFound: {
+		title: '找不到頁面'
+	},
 	tiqianHomeLabel: '提槧首頁',
 	search: {
 		label: '搜尋',

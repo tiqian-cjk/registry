@@ -9,7 +9,7 @@
  * 爬虫和链接预览机器人一律不跳：Telegram 的预览爬虫带着 Accept-Language: en，
  * 不排除的话，别人分享简体页面，预览出来的却是英文版。按 User-Agent 认（见 BOT_PATTERN）。
  *
- * 只管站点的页面（GET、返回 HTML 的那些）：npm、Maven、Cargo 这些仓库接口返回的不是 HTML，原样放过。
+ * 只管站点的页面（GET、成功返回 HTML 的那些；404 页不跳）：npm、Maven、Cargo 这些仓库接口返回的不是 HTML，原样放过。
  * 语言和路径的规则同 site/i18n.mjs：简体在根路径，其余加一级前缀。改那边时这里要一起改。
  */
 
@@ -78,6 +78,8 @@ export async function onRequest(context) {
 	if (BOT_PATTERN.test(request.headers.get('user-agent') ?? '')) return next();
 
 	const response = await next();
+	// 404 这类出错的响应不跳：找不到的地址换了语言也一样找不到
+	if (!response.ok) return response;
 	if (!(response.headers.get('content-type') ?? '').includes('text/html')) return response;
 
 	const url = new URL(request.url);

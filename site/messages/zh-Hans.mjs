@@ -13,6 +13,10 @@ export default {
 		detailDescription: '在 {card} 中使用{product}。'
 	},
 	siteName: '提椠 Registry',
+	/* 404 页（找不到的地址都显示它，见 build.mjs 的 renderNotFound） */
+	notFound: {
+		title: '找不到页面'
+	},
 	tiqianHomeLabel: '提椠首页',
 	search: {
 		label: '搜索',

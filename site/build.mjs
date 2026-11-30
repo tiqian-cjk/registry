@@ -531,6 +531,15 @@ const setupWidthPx = (code) => {
 };
 
 // 详情页：返回 { main, head }，head 是要放进 <head> 的预排数据
+// 404 页的主体：左对齐的两行大字，404（灰）和「找不到页面」
+function renderNotFound() {
+	return [
+		`${indent(2)}<main class="not-found frame">`,
+		`${indent(3)}<h1 class="not-found__title"><span class="not-found__code">404</span> ${escape(t.notFound.title)}</h1>`,
+		`${indent(2)}</main>`
+	].join('\n');
+}
+
 async function renderDetail(group, card, packages) {
 	const where = `${group.id}/${card.id}`;
 	const sections = sectionsOf(card).map((s) => ({
@@ -752,7 +761,8 @@ const logoArt = (textFile, { width, height, scale, x, y }) =>
 // 分享预览（Open Graph）里的语言写法
 const OG_LOCALES = { 'zh-Hans': 'zh_CN', 'zh-Hant': 'zh_TW', en: 'en_US' };
 
-function page(main, pagePath, title, head = '', description = t.meta.description) {
+// indexable: false 用于 404 页：不写各语言版本、规范地址和分享预览，告诉搜索引擎别收录
+function page(main, pagePath, title, head = '', description = t.meta.description, { indexable = true } = {}) {
 	const hrefs = Object.fromEntries(locales.map((target) => [target, localizePath(target, pagePath)]));
 	// 页脚「语言」一栏：同一页的各语言版本，当前语言不做成链接（同官网）
 	const languageItem = (target, indentLevel) => {
@@ -786,31 +796,35 @@ function page(main, pagePath, title, head = '', description = t.meta.description
 			LOGO_MARK_PLACEMENTS.footer[locale] ?? LOGO_MARK_PLACEMENTS.footer.default
 		),
 		// 搜索引擎用：同一页的各语言版本
-		alternates: locales
-			.map((target) => `\t\t<link rel="alternate" hreflang="${target}" href="${BASE}${hrefs[target]}" />`)
-			.concat(`\t\t<link rel="alternate" hreflang="x-default" href="${BASE}${hrefs[defaultLocale]}" />`)
-			.join('\n'),
+		alternates: indexable
+			? locales
+					.map((target) => `\t\t<link rel="alternate" hreflang="${target}" href="${BASE}${hrefs[target]}" />`)
+					.concat(`\t\t<link rel="alternate" hreflang="x-default" href="${BASE}${hrefs[defaultLocale]}" />`)
+					.join('\n')
+			: '',
 		description: escape(description),
 		// 规范地址和分享预览（Open Graph、Twitter），预览图见上面的 ogImagePath
-		social: [
-			`<link rel="canonical" href="${BASE}${hrefs[locale]}" />`,
-			`<meta property="og:type" content="website" />`,
-			`<meta property="og:site_name" content="${escape(t.siteName)}" />`,
-			`<meta property="og:title" content="${escape(title ?? t.siteName)}" />`,
-			`<meta property="og:description" content="${escape(description)}" />`,
-			`<meta property="og:url" content="${BASE}${hrefs[locale]}" />`,
-			`<meta property="og:locale" content="${OG_LOCALES[locale]}" />`,
-			...locales
-				.filter((target) => target !== locale)
-				.map((target) => `<meta property="og:locale:alternate" content="${OG_LOCALES[target]}" />`),
-			`<meta property="og:image" content="${BASE}${ogImagePath(locale, pagePath)}" />`,
-			`<meta property="og:image:width" content="${OG_WIDTH}" />`,
-			`<meta property="og:image:height" content="${OG_HEIGHT}" />`,
-			`<meta property="og:image:alt" content="${escape(t.siteName)}" />`,
-			`<meta name="twitter:card" content="summary_large_image" />`
-		]
-			.map((line) => `\t\t${line}`)
-			.join('\n'),
+		social: !indexable
+			? '\t\t<meta name="robots" content="noindex" />'
+			: [
+					`<link rel="canonical" href="${BASE}${hrefs[locale]}" />`,
+					`<meta property="og:type" content="website" />`,
+					`<meta property="og:site_name" content="${escape(t.siteName)}" />`,
+					`<meta property="og:title" content="${escape(title ?? t.siteName)}" />`,
+					`<meta property="og:description" content="${escape(description)}" />`,
+					`<meta property="og:url" content="${BASE}${hrefs[locale]}" />`,
+					`<meta property="og:locale" content="${OG_LOCALES[locale]}" />`,
+					...locales
+						.filter((target) => target !== locale)
+						.map((target) => `<meta property="og:locale:alternate" content="${OG_LOCALES[target]}" />`),
+					`<meta property="og:image" content="${BASE}${ogImagePath(locale, pagePath)}" />`,
+					`<meta property="og:image:width" content="${OG_WIDTH}" />`,
+					`<meta property="og:image:height" content="${OG_HEIGHT}" />`,
+					`<meta property="og:image:alt" content="${escape(t.siteName)}" />`,
+					`<meta name="twitter:card" content="summary_large_image" />`
+				]
+					.map((line) => `\t\t${line}`)
+					.join('\n'),
 		languageItems: locales.map((target) => languageItem(target, 8)).join('\n'),
 		// 放不下语言一栏时的原生下拉：值是那种语言的同一页
 		languageOptions: locales
@@ -939,6 +953,10 @@ for (const target of locales) {
 	t = messages[target];
 	const root = path.join(args.out, locale === defaultLocale ? '' : locale);
 	write(path.join(root, 'index.html'), page(renderGroups(catalog, packages), '/'));
+	// 404 页：Cloudflare Pages 找不到地址时，按路径往上找最近的 404.html（/en/… 下用 /en/404.html），以 404 状态返回。
+	// 没有它的话 Pages 会把整站当成单页应用，所有找不到的地址都返回 200 和首页，包管理器请求不存在的包也拿到首页。
+	// 页脚的语言链接指向各语言的首页
+	write(path.join(root, '404.html'), page(renderNotFound(), '/', t.notFound.title, '', t.meta.description, { indexable: false }));
 	for (const group of catalog.groups) {
 		for (const card of group.cards) {
 			const { main, head, description } = await renderDetail(group, card, packages);
