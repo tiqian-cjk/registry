@@ -966,6 +966,27 @@ for (const group of catalog.groups) {
 		}
 	}
 }
+// 站点地图：所有页面（首页和各详情页）的每种语言版本，各带上其他语言版本的对应关系（同页面里的 hreflang）。
+// robots.txt 只用来告诉爬虫站点地图在哪
+const pagePaths = ['/', ...catalog.groups.flatMap((group) => group.cards.map((card) => `/${group.id}/${card.id}/`))];
+const sitemapUrls = pagePaths.flatMap((pagePath) => {
+	const alternates = locales
+		.map((target) => `\t\t<xhtml:link rel="alternate" hreflang="${target}" href="${BASE}${localizePath(target, pagePath)}" />`)
+		.concat(`\t\t<xhtml:link rel="alternate" hreflang="x-default" href="${BASE}${localizePath(defaultLocale, pagePath)}" />`);
+	return locales.map((target) => [`\t<url>`, `\t\t<loc>${BASE}${localizePath(target, pagePath)}</loc>`, ...alternates, `\t</url>`].join('\n'));
+});
+fs.writeFileSync(
+	path.join(args.out, 'sitemap.xml'),
+	[
+		'<?xml version="1.0" encoding="UTF-8"?>',
+		'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+		...sitemapUrls,
+		'</urlset>',
+		''
+	].join('\n')
+);
+fs.writeFileSync(path.join(args.out, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
+
 for (const preparer of preparers.values()) preparer.close();
 highlighter.dispose();
 fs.mkdirSync(path.join(args.out, TABLES_DIR), { recursive: true });
