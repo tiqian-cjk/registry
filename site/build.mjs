@@ -7,6 +7,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { createHtmlPreparer, renderSnapshotServerAssets } from '@tiqian/precompute/precompute-html';
 import { createCssVariablesTheme, createHighlighter } from 'shiki';
@@ -693,7 +694,32 @@ for (const target of locales) {
 	if (missing.length) fail(`site/messages/${target}.mjs 缺这些文案：${missing.join('、')}`);
 }
 
-const template = fs.readFileSync(path.join(here, 'index.html'), 'utf8');
+// 页面模板里引用的 /assets/ 文件（样式、脚本、字体样式、图标）都在地址后面加上 ?v=<内容的哈希>。
+// Cloudflare Pages 让浏览器把这些文件缓存 4 小时（Cache-Control: max-age=14400），不加的话，
+// 部署后老访客还会用旧的样式、脚本配新的页面。内容一变地址就变，浏览器重新取；不变时照常用缓存。
+// 提椠的网页组件（assets/tiqian/tiqian.js）由 vite 在 build.mjs 之后才打包，用装上的 @tiqian/web-component 版本号代替哈希
+const assetVersions = new Map();
+function assetVersion(url) {
+	if (!assetVersions.has(url)) {
+		const file = url.slice('/assets/'.length);
+		let version = null;
+		if (file === 'tiqian/tiqian.js') {
+			version = JSON.parse(fs.readFileSync(path.join(here, 'node_modules/@tiqian/web-component/package.json'), 'utf8')).version;
+		} else {
+			// 样式和脚本在 site/ 下，其余（字体、图标）在 site/assets/ 下，见文件末尾的复制
+			const source = [path.join(here, file), path.join(here, 'assets', file)].find((candidate) => fs.existsSync(candidate));
+			if (source) version = createHash('sha256').update(fs.readFileSync(source)).digest('hex').slice(0, 10);
+		}
+		assetVersions.set(url, version);
+	}
+	return assetVersions.get(url);
+}
+const template = fs
+	.readFileSync(path.join(here, 'index.html'), 'utf8')
+	.replace(/(?<=["'(])\/assets\/[\w./-]+\.(?:css|js|svg)(?=["')])/g, (url) => {
+		const version = assetVersion(url);
+		return version ? `${url}?v=${version}` : url;
+	});
 for (const slot of ['<!-- main -->', '<!-- head -->']) {
 	if (!template.includes(slot)) fail(`site/index.html 里缺少 ${slot} 占位`);
 }
