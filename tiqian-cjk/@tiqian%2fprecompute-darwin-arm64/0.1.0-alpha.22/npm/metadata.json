@@ -1,0 +1,17 @@
+{
+  "license": "MPL-2.0",
+  "manifest": {
+    "cpu": [
+      "arm64"
+    ],
+    "os": [
+      "darwin"
+    ]
+  },
+  "name": "@tiqian/precompute-darwin-arm64",
+  "repository": "tiqian-cjk/tiqian",
+  "sha512": "ZiJEambG14qy/a4TfCfrsxIBa8l04SMNluG2fdA6mUAdLeLyiF45dLCJe8tnQsz6fYKURn1/6nK50B8QYg2hrw==",
+  "tag": "v0.1.0-alpha.22",
+  "url": "https://github.com/tiqian-cjk/tiqian/releases/download/v0.1.0-alpha.22/tiqian-precompute-darwin-arm64-0.1.0-alpha.22.tgz",
+  "version": "0.1.0-alpha.22"
+}

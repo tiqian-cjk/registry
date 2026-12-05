@@ -1,0 +1,22 @@
+{
+  "license": "MPL-2.0",
+  "manifest": {
+    "dependencies": {
+      "@tiqian/core": "0.1.0-alpha.22"
+    },
+    "engines": {
+      "node": ">=22"
+    },
+    "peerDependencies": {
+      "@tiqian/precompute": "0.1.0-alpha.22",
+      "@tiqian/web-component": "0.1.0-alpha.22",
+      "astro": ">=5"
+    }
+  },
+  "name": "@tiqian/astro",
+  "repository": "tiqian-cjk/tiqian",
+  "sha512": "BxNEyNiIWDf2XnaAGgF6yw/hvJSC+jMOlNNz5+voCvhIo/Y3hxrvZtYAbZLTHNlQG+VljRfRjOuOQgRh7dSG1Q==",
+  "tag": "v0.1.0-alpha.22",
+  "url": "https://github.com/tiqian-cjk/tiqian/releases/download/v0.1.0-alpha.22/tiqian-astro-0.1.0-alpha.22.tgz",
+  "version": "0.1.0-alpha.22"
+}
