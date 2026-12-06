@@ -703,15 +703,15 @@ for (const target of locales) {
 // 页面模板里引用的 /assets/ 文件（样式、脚本、字体样式、图标）都在地址后面加上 ?v=<内容的哈希>。
 // Cloudflare Pages 让浏览器把这些文件缓存 4 小时（Cache-Control: max-age=14400），不加的话，
 // 部署后老访客还会用旧的样式、脚本配新的页面。内容一变地址就变，浏览器重新取；不变时照常用缓存。
-// 提椠的网页组件（assets/tiqian/tiqian.js）由 vite 在 build.mjs 之后才打包，用装上的 @tiqian/web-component 版本号代替哈希
+// 提椠的网页组件（assets/tiqian/tiqian.js）不加：vite 拆出来的分块用 import "./tiqian.js" 引回入口，
+// 入口地址带了 ?v= 的话浏览器会把它当成另一个模块再加载一份，两份各管各的字体会话，排版就失效了
+// （报 BrowserFontSessionHandleInvalid）。分块本身的文件名带内容哈希，不受缓存影响
 const assetVersions = new Map();
 function assetVersion(url) {
 	if (!assetVersions.has(url)) {
 		const file = url.slice('/assets/'.length);
 		let version = null;
-		if (file === 'tiqian/tiqian.js') {
-			version = JSON.parse(fs.readFileSync(path.join(here, 'node_modules/@tiqian/web-component/package.json'), 'utf8')).version;
-		} else {
+		if (!file.startsWith('tiqian/')) {
 			// 样式和脚本在 site/ 下，其余（字体、图标）在 site/assets/ 下，见文件末尾的复制
 			const source = [path.join(here, file), path.join(here, 'assets', file)].find((candidate) => fs.existsSync(candidate));
 			if (source) version = createHash('sha256').update(fs.readFileSync(source)).digest('hex').slice(0, 10);
